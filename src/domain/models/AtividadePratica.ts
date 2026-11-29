@@ -45,23 +45,46 @@ export class AtividadePratica extends ItemAcademico {
     }
 
     public marcarComoConcluida(): void {
-        this.concluida = true;
-        this.dataConclusao = new Date();
+        if (this.concluida === false) {
+            this.concluida = true;
+            this.dataConclusao = new Date();
+        }
     }
 
     public verificarSeAtrasada(): boolean {
-        if (this.estaPendente() && this.dataLimite.getTime() < new Date().getTime()) {
+        if (
+            this.estaPendente() &&
+            this.dataLimite.getTime() < new Date().getTime()
+        ) {
             return true;
         }
 
         return false;
     }
 
-    public calcularDiasRestantes(): number {
-        const diferenca = this.dataLimite.getTime() - new Date().getTime();
-        const dias = diferenca / (1000 * 60 * 60 * 24);
+    public calcularDiasRestantes(): string {
+        const diferenca =
+            this.dataLimite.getTime() - new Date().getTime();
 
-        return dias;
+        if (diferenca <= 0) {
+            return "Prazo encerrado";
+        }
+
+        const horasTotais = Math.floor(diferenca / (1000 * 60 * 60));
+
+        const dias = Math.floor(horasTotais / 24);
+        const horas = horasTotais % 24;
+
+        if (dias === 0) {
+            return horas + (horas === 1 ? " hora" : " horas");
+        }
+
+        if (horas === 0) {
+            return dias + (dias === 1 ? " dia" : " dias");
+        }
+
+        return dias + (dias === 1 ? " dia e " : " dias e ")
+            + horas + (horas === 1 ? " hora" : " horas");
     }
 
     public adicionarItemChecklist(descricao: string): void {

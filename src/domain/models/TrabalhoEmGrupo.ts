@@ -39,7 +39,13 @@ export class TrabalhoEmGrupo extends AtividadePratica {
             throw new Error("O nome do colega não pode ficar vazio.");
         }
 
-        this.colegasDeEquipe.push(nome);
+        for (const colega of this.colegasDeEquipe) {
+            if (colega.toLowerCase() === nome.trim().toLowerCase()) {
+                throw new Error("Este colega já foi adicionado.");
+            }
+        }
+
+        this.colegasDeEquipe.push(nome.trim());
     }
 
     public adicionarEtapa(titulo: string, responsavel: string): void {
@@ -47,16 +53,22 @@ export class TrabalhoEmGrupo extends AtividadePratica {
             throw new Error("Título e responsável são obrigatórios.");
         }
 
+        for (const etapa of this.etapas) {
+            if (etapa.titulo.toLowerCase() === titulo.trim().toLowerCase()) {
+                throw new Error("Esta etapa já foi cadastrada.");
+            }
+        }
+
         this.etapas.push({
-            titulo: titulo,
-            responsavel: responsavel,
+            titulo: titulo.trim(),
+            responsavel: responsavel.trim(),
             entregue: false
         });
     }
 
     public marcarEtapaEntregue(titulo: string): void {
         for (const etapa of this.etapas) {
-            if (etapa.titulo === titulo) {
+            if (etapa.titulo.toLowerCase() === titulo.trim().toLowerCase()) {
                 etapa.entregue = true;
 
                 if (this.calcularProgresso() === 100) {
@@ -109,7 +121,7 @@ export class TrabalhoEmGrupo extends AtividadePratica {
     }
 
     public getColegasDeEquipe(): string[] {
-        return this.colegasDeEquipe;
+        return [...this.colegasDeEquipe];
     }
 
     public getPapelDoAluno(): string {
