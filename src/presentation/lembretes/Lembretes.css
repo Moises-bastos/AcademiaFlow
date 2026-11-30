@@ -1,1 +1,303 @@
-/* Estilos dos lembretes. */
+/* Página de lembretes */
+.reminders-page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Cabeçalho */
+.reminders-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.reminders-header h1 {
+  color: #172554;
+  font-size: 28px;
+  margin: 10px 0;
+}
+
+.reminders-header p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.add-reminder-button {
+  padding: 13px 18px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.add-reminder-button:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+/* Resumo */
+.reminders-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.reminder-card {
+  padding: 22px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+}
+
+.reminder-card h3 {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: normal;
+  margin-bottom: 12px;
+}
+
+.reminder-card p {
+  color: #172554;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* Formulário */
+#formularioLembrete {
+  padding: 25px;
+  margin-bottom: 30px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+}
+
+#formularioLembrete[hidden] {
+  display: none;
+}
+
+#formularioLembrete h2 {
+  color: #172554;
+  font-size: 19px;
+  margin-bottom: 20px;
+}
+
+#formLembrete {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+}
+
+#formLembrete label {
+  color: #334155;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+#formLembrete input,
+#formLembrete textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  color: #172554;
+  font: inherit;
+  font-size: 13px;
+  background: white;
+  box-sizing: border-box;
+}
+
+#formLembrete textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+#formLembrete input:focus,
+#formLembrete textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+#formLembrete button {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#formLembrete button:hover {
+  background: #1d4ed8;
+}
+
+#formLembrete button[type="button"] {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+#formLembrete button[type="button"]:hover {
+  background: #cbd5e1;
+}
+
+/* Lista de lembretes */
+.reminders-list {
+  padding: 25px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+}
+
+.reminders-list h2 {
+  color: #172554;
+  font-size: 19px;
+  margin-bottom: 20px;
+}
+
+.reminder-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.reminder-list-item:last-child {
+  border-bottom: none;
+}
+
+.reminder-list-item h3 {
+  color: #1e293b;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.reminder-list-item p {
+  color: #64748b;
+  font-size: 12px;
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+.reminder-list-item span {
+  display: inline-block;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.reminder-list-item > div:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Etiquetas */
+.reminder-list-item .pinned-label {
+  padding: 6px 10px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+.reminder-list-item .reminder-date {
+  margin-left: 8px;
+  padding: 6px 10px;
+  background: #f1f5f9;
+  border-radius: 20px;
+}
+
+/* Área de ações */
+.reminder-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.reminder-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.reminder-buttons button {
+  padding: 9px 13px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.reminder-buttons button:hover {
+  background: #dbeafe;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+/* Botão excluir */
+.reminder-buttons button[data-acao="excluir"] {
+  color: #dc2626;
+  background: #fff1f2;
+  border-color: #fecdd3;
+}
+
+.reminder-buttons button[data-acao="excluir"]:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+
+/* Responsividade */
+@media (max-width: 700px) {
+  .reminders-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .add-reminder-button {
+    width: 100%;
+  }
+
+  .reminders-summary {
+    grid-template-columns: 1fr;
+  }
+
+  #formLembrete {
+    grid-template-columns: 1fr;
+  }
+
+  .reminder-list-item {
+    flex-direction: column;
+  }
+
+  .reminder-actions {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .reminder-buttons {
+    justify-content: flex-start;
+  }
+
+  .reminders-list,
+  #formularioLembrete {
+    padding: 18px;
+  }
+}

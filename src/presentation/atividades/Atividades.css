@@ -1,1 +1,410 @@
-/* Estilos das atividades. */
+/* ===== CABEÇALHO ===== */
+
+.atividades-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.atividades-header h1 {
+  color: #172554;
+  font-size: 28px;
+  margin: 10px 0;
+}
+
+.atividades-header p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.atividades-header button {
+  padding: 13px 18px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.atividades-header button:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+/* ===== INDICADORES ===== */
+
+.atividades-resumo {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.atividade-resumo-card {
+  padding: 22px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+}
+
+.atividade-resumo-card span {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.atividade-resumo-card strong {
+  color: #172554;
+  font-size: 28px;
+}
+
+/* ===== FORMULÁRIO ===== */
+
+.atividade-formulario {
+  padding: 25px;
+  margin-bottom: 30px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.atividade-formulario[hidden],
+#campoPapelAluno[hidden] {
+  display: none;
+}
+
+.atividade-formulario h2 {
+  color: #172554;
+  font-size: 19px;
+  margin-bottom: 22px;
+}
+
+.atividade-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.atividade-campos label {
+  display: block;
+  color: #334155;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.atividade-campos input,
+.atividade-campos select,
+.atividade-campos textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  color: #172554;
+  background: white;
+  font: inherit;
+  font-size: 13px;
+}
+
+.atividade-campos textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.atividade-campos input:focus,
+.atividade-campos select:focus,
+.atividade-campos textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.campo-completo {
+  grid-column: 1 / -1;
+}
+
+.atividade-formulario-acoes {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.atividade-formulario-acoes button {
+  padding: 12px 17px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.atividade-formulario-acoes button[type="button"] {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+/* ===== LISTAGEM ===== */
+
+.atividades-lista {
+  margin-top: 30px;
+}
+
+.atividades-lista-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.atividades-lista-header h2 {
+  color: #172554;
+  font-size: 19px;
+  margin-bottom: 7px;
+}
+
+.atividades-lista-header p {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.atividade-filtro {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.atividade-filtro label {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.atividade-filtro select {
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: #334155;
+  background: white;
+}
+
+/* ===== CARTÕES ===== */
+
+.atividades-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.atividade-card {
+  padding: 22px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+  transition: 0.2s;
+}
+
+.atividade-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(15, 23, 42, 0.07);
+}
+
+.atividade-card-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+
+.atividade-tipo {
+  color: #1d4ed8;
+  background: #dbeafe;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.atividade-status {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.atividade-status.pendente {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.atividade-status.atrasada {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.atividade-status.concluida {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.atividade-card h3 {
+  color: #172554;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.atividade-descricao {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+  overflow-wrap: anywhere;
+}
+
+.atividade-detalhes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.atividade-detalhes p {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.atividade-detalhes strong {
+  color: #334155;
+}
+
+.atividade-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.atividade-acoes button {
+  padding: 9px 12px;
+  border: none;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.concluir-atividade {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.editar-atividade {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.excluir-atividade {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* ===== ESTADO VAZIO ===== */
+
+.atividades-vazio {
+  grid-column: 1 / -1;
+  padding: 55px 20px;
+  text-align: center;
+  background: white;
+  border: 1px dashed #cbd5e1;
+  border-radius: 13px;
+}
+
+.atividades-vazio span {
+  font-size: 38px;
+}
+
+.atividades-vazio h3 {
+  color: #172554;
+  font-size: 16px;
+  margin: 15px 0 8px;
+}
+
+.atividades-vazio p {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+
+@media (max-width: 1000px) {
+  .atividades-resumo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .atividades-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .atividades-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .atividades-header h1 {
+    font-size: 23px;
+  }
+
+  .atividades-header button {
+    width: 100%;
+  }
+
+  .atividade-campos {
+    grid-template-columns: 1fr;
+  }
+
+  .campo-completo {
+    grid-column: auto;
+  }
+
+  .atividades-lista-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .atividade-filtro {
+    width: 100%;
+  }
+
+  .atividade-filtro select {
+    flex: 1;
+  }
+
+  .atividade-formulario {
+    padding: 18px;
+  }
+
+  .atividade-formulario-acoes {
+    flex-direction: column;
+  }
+
+  .atividade-formulario-acoes button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .atividades-resumo {
+    grid-template-columns: 1fr;
+  }
+}

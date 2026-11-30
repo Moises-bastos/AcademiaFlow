@@ -1,1 +1,318 @@
-/* Estilos das disciplinas. */
+/* ===== CABEÇALHO ===== */
+
+.disciplinas-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.disciplinas-header h1 {
+  color: #172554;
+  font-size: 28px;
+  margin: 10px 0;
+}
+
+.disciplinas-header p,
+.disciplinas-lista-header p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.disciplinas-header button,
+.disciplina-formulario-acoes button {
+  border: none;
+  border-radius: 9px;
+  padding: 13px 18px;
+  background: #2563eb;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.disciplinas-header button:hover,
+.disciplina-formulario-acoes button:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+/* ===== RESUMO ===== */
+
+.disciplinas-resumo {
+  margin-bottom: 25px;
+}
+
+.disciplina-resumo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 230px;
+  padding: 22px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+}
+
+.disciplina-resumo-card span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.disciplina-resumo-card strong {
+  color: #172554;
+  font-size: 30px;
+}
+
+/* ===== FORMULÁRIO ===== */
+
+.disciplina-formulario {
+  padding: 25px;
+  margin-bottom: 30px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+}
+
+.disciplina-formulario[hidden] {
+  display: none;
+}
+
+.disciplina-formulario h2 {
+  color: #172554;
+  font-size: 19px;
+  margin-bottom: 22px;
+}
+
+.disciplina-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.disciplina-campos label {
+  display: block;
+  margin-bottom: 8px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.disciplina-campos input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  color: #172554;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.disciplina-campos input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.disciplina-formulario-acoes {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.disciplina-formulario-acoes button[type="button"] {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.disciplina-formulario-acoes button[type="button"]:hover {
+  background: #cbd5e1;
+}
+
+/* ===== LISTAGEM ===== */
+
+.disciplinas-lista {
+  margin-top: 30px;
+}
+
+.disciplinas-lista-header {
+  margin-bottom: 18px;
+}
+
+.disciplinas-lista-header h2 {
+  color: #172554;
+  font-size: 19px;
+  margin-bottom: 7px;
+}
+
+.disciplinas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* ===== CARTÃO DA DISCIPLINA ===== */
+
+.disciplina-card {
+  padding: 22px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+  transition: 0.2s;
+}
+
+.disciplina-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(15, 23, 42, 0.07);
+}
+
+.disciplina-card-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 17px;
+}
+
+.disciplina-codigo {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.disciplina-icone {
+  font-size: 24px;
+}
+
+.disciplina-card h3 {
+  color: #172554;
+  font-size: 17px;
+  margin-bottom: 17px;
+}
+
+.disciplina-informacoes {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.disciplina-informacoes p {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.disciplina-informacoes strong {
+  color: #334155;
+}
+
+.disciplina-acoes {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 17px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.disciplina-acoes button {
+  padding: 9px 13px;
+  border: none;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.editar-disciplina {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.editar-disciplina:hover {
+  background: #bfdbfe;
+}
+
+.excluir-disciplina {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.excluir-disciplina:hover {
+  background: #fecaca;
+}
+
+/* ===== ESTADO VAZIO ===== */
+
+.disciplinas-vazio {
+  grid-column: 1 / -1;
+  padding: 55px 20px;
+  text-align: center;
+  background: white;
+  border: 1px dashed #cbd5e1;
+  border-radius: 13px;
+}
+
+.disciplinas-vazio span {
+  font-size: 38px;
+}
+
+.disciplinas-vazio h3 {
+  color: #172554;
+  font-size: 16px;
+  margin: 15px 0 8px;
+}
+
+.disciplinas-vazio p {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+
+@media (max-width: 900px) {
+  .disciplinas-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .disciplinas-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .disciplinas-header h1 {
+    font-size: 23px;
+  }
+
+  .disciplinas-header button {
+    width: 100%;
+  }
+
+  .disciplina-campos {
+    grid-template-columns: 1fr;
+  }
+
+  .disciplina-formulario {
+    padding: 18px;
+  }
+
+  .disciplina-formulario-acoes {
+    flex-direction: column;
+  }
+
+  .disciplina-formulario-acoes button {
+    width: 100%;
+  }
+
+  .disciplina-resumo-card {
+    width: 100%;
+  }
+}
