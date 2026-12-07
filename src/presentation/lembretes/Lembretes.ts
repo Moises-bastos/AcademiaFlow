@@ -4,6 +4,7 @@ const CHAVE_LEMBRETES = "academiaflow-lembretes";
 const workspaceIdPadrao = "workspace-padrao";
 
 let indiceEmEdicao: number | null = null;
+let formularioAberto = false;
 
 function salvarLembretes(lembretes: Lembrete[]): void {
   const dados = lembretes.map((lembrete) => ({
@@ -135,7 +136,7 @@ export function renderLembretes(): string {
             </div>
           </section>
 
-          <section id="formularioLembrete" ${lembreteEditado ? "" : "hidden"}>
+          <section id="formularioLembrete" ${formularioAberto ? "" : "hidden"}>
             <h2>${lembreteEditado ? "Editar lembrete" : "Novo lembrete"}</h2>
 
             <form id="formLembrete">
@@ -244,10 +245,6 @@ export function configurarLembretes(aoAtualizar: () => void): void {
 
   const formulario = document.querySelector<HTMLFormElement>("#formLembrete");
 
-  const areaFormulario = document.querySelector<HTMLElement>(
-    "#formularioLembrete",
-  );
-
   const botaoCancelar = document.querySelector<HTMLButtonElement>(
     "#cancelarFormulario",
   );
@@ -256,11 +253,13 @@ export function configurarLembretes(aoAtualizar: () => void): void {
 
   botaoAbrir?.addEventListener("click", () => {
     indiceEmEdicao = null;
+    formularioAberto = true;
     aoAtualizar();
   });
 
   botaoCancelar?.addEventListener("click", () => {
     indiceEmEdicao = null;
+    formularioAberto = false;
     aoAtualizar();
   });
 
@@ -304,6 +303,7 @@ export function configurarLembretes(aoAtualizar: () => void): void {
     }
 
     indiceEmEdicao = null;
+    formularioAberto = false;
 
     salvarLembretes(lembretes);
     aoAtualizar();
@@ -328,6 +328,7 @@ export function configurarLembretes(aoAtualizar: () => void): void {
 
     if (acao === "editar") {
       indiceEmEdicao = indice;
+      formularioAberto = true;
       aoAtualizar();
     }
 
