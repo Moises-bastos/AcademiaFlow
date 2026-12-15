@@ -22,6 +22,6 @@ npm run build
 
 # As pastas estão organizadas por responsabilidade: domínio, apresentação, armazenamento e documentação.
 
-um projeto de POO com Um projeto em TypeScript, envolvendo herança, polimorfismo, encapsulamento, classes abstratas e organização em camadas.
+um projeto de POO  em TypeScript, envolvendo herança, polimorfismo, encapsulamento, classes abstratas e organização em camadas.
 
-> > > > > > > 69563e1f6e38dc265696ba1bcbfbc57f3eabde46
+
